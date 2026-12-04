@@ -1,0 +1,57 @@
+backend:
+  name: github
+  repo: __CMS_REPO__
+  branch: __CMS_BRANCH__
+media_folder: static/uploads
+public_folder: /uploads
+collections:
+  - name: sale
+    label: Vehicle sale
+    files:
+      - name: listing
+        label: Listing and buyer Q&A
+        file: content/listing.json
+        format: json
+        fields:
+          - {label: Headline, name: headline, widget: string}
+          - {label: Status, name: status, widget: select, options: [Coming soon, For sale, Sale pending, Sold]}
+          - {label: Introduction, name: intro, widget: text}
+          - {label: Asking price, name: price, widget: string, required: false}
+          - {label: Model year, name: year, widget: string, required: false}
+          - {label: Mileage, name: mileage, widget: string, required: false}
+          - {label: Location (city or region), name: location, widget: string, required: false}
+          - {label: Exterior color, name: exterior, widget: string, required: false}
+          - {label: Interior, name: interior, widget: string, required: false}
+          - {label: VIN, name: vin, widget: string, required: false}
+          - {label: Options, condition and sale details, name: overview, widget: text, required: false}
+          - {label: Hero photo, name: hero, widget: image, required: false}
+          - {label: Hero photo description, name: heroAlt, widget: string, required: false}
+          - label: Photo gallery
+            name: photos
+            widget: list
+            required: false
+            fields:
+              - {label: Photo, name: image, widget: image}
+              - {label: Photo description, name: alt, widget: string}
+          - label: Videos
+            name: videos
+            widget: list
+            required: false
+            fields:
+              - {label: Title, name: title, widget: string}
+              - {label: YouTube video URL, name: url, widget: string, required: false}
+              - {label: Or upload an MP4 or WebM, name: file, widget: file, required: false}
+          - label: Records and reports
+            name: records
+            widget: list
+            required: false
+            fields:
+              - {label: Title, name: title, widget: string}
+              - {label: File, name: file, widget: file}
+          - label: Published questions and answers
+            name: questions
+            widget: list
+            required: false
+            fields:
+              - {label: Question, name: question, widget: text}
+              - {label: Seller answer, name: answer, widget: text}
