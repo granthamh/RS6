@@ -61,4 +61,7 @@ summary { cursor: pointer; font-weight: 650; }
   .split { grid-template-columns: 1fr; }
   .hero { min-height: 33rem; }
   .hero-art { top: 1rem; }
+  .hero:has(.hero-photo) { min-height: auto; display: block; background: var(--bg); }
+  .hero:has(.hero-photo)::after { display: none; }
+  .hero-photo { position: static; display: block; height: auto; }
 }

@@ -9,8 +9,91 @@
   "exterior": "Ascari Blue",
   "interior": "Black with Rock Grey Stiching",
   "overview": "",
-  "photos": [],
+  "photos": [
+    {
+      "image": "/uploads/rs6/dsc08558.jpg",
+      "alt": "Blue Audi RS6 Avant Performance from the front three-quarter angle"
+    },
+    {
+      "image": "/uploads/rs6/dsc08555.jpg",
+      "alt": "Full side profile of the RS6 Avant"
+    },
+    {
+      "image": "/uploads/rs6/dsc08582.jpg",
+      "alt": "Head-on view of the grille and front bumper"
+    },
+    {
+      "image": "/uploads/rs6/dsc08564.jpg",
+      "alt": "Rear three-quarter view of the RS6 Avant"
+    },
+    {
+      "image": "/uploads/rs6/dsc08585.jpg",
+      "alt": "Illuminated front headlight"
+    },
+    {
+      "image": "/uploads/rs6/dsc08569.jpg",
+      "alt": "Rear taillight and RS6 badge"
+    },
+    {
+      "image": "/uploads/rs6/dsc08534.jpg",
+      "alt": "Alloy wheel and brake rotor"
+    },
+    {
+      "image": "/uploads/rs6/dsc08571.jpg",
+      "alt": "Oval exhaust outlet and rear diffuser"
+    },
+    {
+      "image": "/uploads/rs6/dsc08545.jpg",
+      "alt": "Exterior mirror housing"
+    },
+    {
+      "image": "/uploads/rs6/dsc08639.jpg",
+      "alt": "Driver cockpit and steering wheel"
+    },
+    {
+      "image": "/uploads/rs6/dsc08641.jpg",
+      "alt": "Center console and infotainment controls"
+    },
+    {
+      "image": "/uploads/rs6/dsc08648.jpg",
+      "alt": "Front sport seats viewed through the open door"
+    },
+    {
+      "image": "/uploads/rs6/dsc08619.jpg",
+      "alt": "Driver door trim and speaker grille"
+    },
+    {
+      "image": "/uploads/rs6/dsc08683.jpg",
+      "alt": "Front passenger seat and center console"
+    },
+    {
+      "image": "/uploads/rs6/dsc08742.jpg",
+      "alt": "Quilted rear seat upholstery"
+    },
+    {
+      "image": "/uploads/rs6/dsc08699.jpg",
+      "alt": "Rear bench and headrests"
+    },
+    {
+      "image": "/uploads/rs6/dsc08721.jpg",
+      "alt": "Cargo area with the liftgate open"
+    },
+    {
+      "image": "/uploads/rs6/dsc08756.jpg",
+      "alt": "Load floor with the rear seats folded"
+    },
+    {
+      "image": "/uploads/rs6/dsc08764.jpg",
+      "alt": "Front three-quarter view with the hood open"
+    },
+    {
+      "image": "/uploads/rs6/dsc08776.jpg",
+      "alt": "Engine bay viewed from the front"
+    }
+  ],
   "videos": [],
   "records": [],
-  "questions": []
+  "questions": [],
+  "hero": "/uploads/rs6/dsc08558.jpg",
+  "heroAlt": "Blue Audi RS6 Avant Performance from the front three-quarter angle"
 }
