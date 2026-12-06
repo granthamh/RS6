@@ -76,7 +76,7 @@ ${upload(listing.hero) && /^https:\/\//.test(process.env.URL || '') ? `<meta pro
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<header class="bar"><a class="brand" href="/">RS<span>6</span> <small>PRIVATE SALE</small></a><nav aria-label="Main navigation"><a href="#details">Details</a><a href="#gallery">Gallery</a><a href="#questions">Q&amp;A</a>${active ? '<a class="nav-contact" href="#contact">Contact</a>' : ''}</nav></header>
+<header class="bar"><a class="brand" href="/">RS<span>6</span> <small>PRIVATE SALE</small></a><nav aria-label="Main navigation"><a href="#details">Details</a>${records ? '<a href="#history">History</a>' : ''}<a href="#gallery">Gallery</a><a href="#questions">Q&amp;A</a>${active ? '<a class="nav-contact" href="#contact">Contact</a>' : ''}</nav></header>
 <main id="main">
 <section class="hero">
   ${hero}
@@ -91,8 +91,11 @@ ${upload(listing.hero) && /^https:\/\//.test(process.env.URL || '') ? `<meta pro
 <section class="section" id="details"><h2>Vehicle details</h2>
   ${facts.length ? `<dl class="facts">${facts.map(([label, value]) => `<div><dt>${label}</dt><dd>${escape(value)}</dd></div>`).join('')}</dl>` : '<p class="muted">Specifications and asking price will appear here when available.</p>'}
   ${listing.overview ? `<p class="prose">${escape(listing.overview)}</p>` : ''}
-  ${records ? `<h3>Records and reports</h3><ul class="records">${records}</ul>` : ''}
 </section>
+${records ? `<section class="section" id="history">
+  <h2>Vehicle history</h2>
+  <ul class="records">${records}</ul>
+</section>` : ''}
 <section class="section" id="gallery"><h2>Photos and video</h2>
   ${photos || videos ? `<div class="media">${photos}${videos}</div>` : '<p class="muted">Photos and videos of the actual car will appear here.</p>'}
 </section>

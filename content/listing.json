@@ -107,6 +107,11 @@
     }
   ],
   "videos": [],
-  "records": [],
+  "records": [
+    {
+      "title": "View CARFAX Vehicle History Report (PDF)",
+      "file": "/uploads/rs6/carfax-2024-audi-rs6.pdf"
+    }
+  ],
   "questions": []
 }
