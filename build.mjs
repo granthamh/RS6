@@ -96,6 +96,19 @@ ${records ? `<section class="section" id="history">
   <h2>Vehicle history</h2>
   <ul class="records">${records}</ul>
 </section>` : ''}
+<section class="section" id="doing-the-deal">
+  <h2>Doing the Deal</h2>
+  <p class="prose">I plan to use <a href="https://www.keysavvy.com/">KeySavvy</a> to handle payment and title transfer for this RS6.</p>
+  <ul class="deal-benefits">
+    <li><strong>Verified ownership.</strong> KeySavvy verifies the seller’s identity and ownership, checks for liens that could prevent registration, and discloses title brands before you pay.</li>
+    <li><strong>Clear-title protection.</strong> KeySavvy guarantees a clear title and says it will refund you in full if it misses an undisclosed lien. If a loan payoff is needed, KeySavvy coordinates it with the lender.</li>
+    <li><strong>Payment through a licensed dealer.</strong> You pay through KeySavvy. It verifies payment and confirms when the car can be handed over. Sales over $50,000 require a wire transfer.</li>
+    <li><strong>Simpler paperwork.</strong> We both sign the bill of sale electronically. Once KeySavvy receives the title, it reassigns it and ships it to you with tracking.</li>
+    <li><strong>A temporary driving permit.</strong> KeySavvy can issue a temporary permit so you can drive the car while the title is in transit.</li>
+  </ul>
+  <p class="prose">KeySavvy lists a standard $99 buyer fee, charged at closing. We can agree on who covers it. The RS6 is sold as-is, and you’re welcome to arrange an independent pre-purchase inspection.</p>
+  <p><a href="https://www.keysavvy.com/how-it-works">How KeySavvy works</a> · <a href="https://www.keysavvy.com/trust">KeySavvy’s title guarantee</a></p>
+</section>
 <section class="section" id="gallery"><h2>Photos and video</h2>
   ${photos || videos ? `<div class="media">${photos}${videos}</div>` : '<p class="muted">Photos and videos of the actual car will appear here.</p>'}
 </section>
