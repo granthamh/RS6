@@ -59,6 +59,7 @@ const videos = (listing.videos || []).map(video => {
 const records = (listing.records || []).filter(record => upload(record.file)).map(record =>
   `<li><a href="${escape(record.file)}">${escape(record.title)}</a></li>`
 ).join('');
+const windowSticker = '/uploads/rs6/window-sticker-cleaned.png';
 const hero = upload(listing.hero)
   ? `<img class="hero-photo" src="${escape(listing.hero)}" alt="${escape(listing.heroAlt || listing.headline)}" fetchpriority="high">`
   : '<div class="hero-art" aria-hidden="true">RS<span>6</span></div>';
@@ -91,6 +92,13 @@ ${upload(listing.hero) && /^https:\/\//.test(process.env.URL || '') ? `<meta pro
 <section class="section" id="details"><h2>Vehicle details</h2>
   ${facts.length ? `<dl class="facts">${facts.map(([label, value]) => `<div><dt>${label}</dt><dd>${escape(value)}</dd></div>`).join('')}</dl>` : '<p class="muted">Specifications and asking price will appear here when available.</p>'}
   ${listing.overview ? `<p class="prose">${escape(listing.overview)}</p>` : ''}
+</section>
+<section class="section" id="window-sticker">
+  <h2>Window Sticker</h2>
+  <a class="window-sticker-link" href="${windowSticker}">
+    <img src="${windowSticker}" alt="Original 2024 Audi RS 6 Avant performance window sticker" width="2120" height="1280" loading="lazy">
+    <span>View full-size image</span>
+  </a>
 </section>
 ${records ? `<section class="section" id="history">
   <h2>Vehicle history</h2>

@@ -40,6 +40,8 @@ h3 { font-size: 1.35rem; }
 .button, button { display: inline-block; background: var(--accent); color: #171315; border: 0; border-radius: .2rem; padding: .75rem 1.2rem; font: inherit; font-weight: 750; text-decoration: none; cursor: pointer; }
 .button:hover, button:hover { background: #ff947f; color: #171315; }
 .section { padding: clamp(2.4rem, 6vw, 5rem) 0; margin-inline: auto; width: min(90%, 76rem); border-bottom: 1px solid var(--line); }
+.window-sticker-link { display: grid; gap: .65rem; width: min(100%, 42rem); }
+.window-sticker-link img { display: block; width: 100%; height: auto; border-radius: .35rem; }
 .muted, figcaption, footer { color: var(--muted); }
 .facts, .media, .split { display: grid; gap: 1.25rem; }
 .facts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
