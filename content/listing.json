@@ -118,5 +118,10 @@
       "file": "/uploads/rs6/carfax-2024-audi-rs6.pdf"
     }
   ],
-  "questions": []
+  "questions": [
+    {
+      "question": "\nHi, great looking car. Can I ask why you are selling it? ",
+      "answer": "Thanks! It’s a stunning car and gets lots of compliments, even when I’m just out running errands. I’ve decided to move on to something new, and selling it will help me do that. It’s bittersweet to let it go"
+    }
+  ]
 }
