@@ -5,6 +5,7 @@ import { extname, relative, resolve, sep } from 'node:path';
 
 const root = resolve('dist');
 const types = {
+  '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml; charset=utf-8',
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.yml': 'text/yaml', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
   '.png': 'image/png', '.webp': 'image/webp', '.avif': 'image/avif',

@@ -16,6 +16,17 @@ async function copyStatic(source, target) {
 
 await mkdir('dist', { recursive: true });
 await copyStatic('static', 'dist');
+// Netlify supplies the primary site URL, including during preview builds.
+if (process.env.URL) {
+  const home = new URL('/', process.env.URL).href;
+  const rules = await readFile('static/robots.txt', 'utf8');
+  await writeFile('dist/robots.txt', rules.trimEnd() + '\n\nSitemap: ' + home + 'sitemap.xml\n');
+  await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>${escape(home)}</loc></url>
+</urlset>
+`);
+}
 const config = await readFile('static/admin/config.yml', 'utf8');
 await writeFile('dist/admin/config.yml', config.replace('__CMS_REPO__', JSON.stringify(repo)).replace('__CMS_BRANCH__', JSON.stringify(branch)));
 
