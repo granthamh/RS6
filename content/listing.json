@@ -104,14 +104,32 @@
     {
       "image": "/uploads/rs6/dsc08776.jpg",
       "alt": "Engine bay viewed from the front"
+    },
+    {
+      "image": "/uploads/rs6/dji-0016-1s-underbody.jpg",
+      "alt": "Side view of the undercarriage, exhaust sections and heat shielding"
+    },
+    {
+      "image": "/uploads/rs6/dji-0016-19s-underbody.jpg",
+      "alt": "Undercarriage from the opposite side showing chassis bracing and exhaust routing"
+    },
+    {
+      "image": "/uploads/rs6/dji-0018-8s-underbody.jpg",
+      "alt": "Rear suspension arm, tire tread and exhaust pipes viewed from underneath"
+    },
+    {
+      "image": "/uploads/rs6/dji-0018-12s-underbody.jpg",
+      "alt": "Central view of the rear undercarriage, exhaust routing and suspension arms"
     }
   ],
   "videos": [
     {
-      "url": "https://www.youtube.com/shorts/zw-1n-TGMiw",
-      "title": "RS6 walk around"
+      "file": "/uploads/rs6/rs6-cinematic-showcase.mp4",
+      "poster": "/uploads/rs6/rs6-showcase-poster.jpg",
+      "title": "2024 Audi RS6 cinematic showcase"
     }
   ],
+  "exhaustAudio": "/uploads/rs6/rs6-exhaust-acceleration.mp3",
   "records": [
     {
       "title": "View CARFAX Vehicle History Report (PDF)",

@@ -59,7 +59,8 @@ const videos = (listing.videos || []).map(video => {
   const id = youtubeId(video.url);
   const title = escape(video.title);
   if (upload(video.file) && /\.(mp4|webm)$/i.test(video.file)) {
-    return `<figure><video src="${escape(video.file)}" controls playsinline preload="metadata" aria-label="${title}"></video><figcaption>${title}</figcaption></figure>`;
+    const poster = upload(video.poster) && /\.(jpe?g|png|webp|avif)$/i.test(video.poster) ? ` poster="${escape(video.poster)}"` : '';
+    return `<figure><video src="${escape(video.file)}"${poster} controls playsinline preload="metadata" aria-label="${title}"></video><figcaption>${title}</figcaption></figure>`;
   }
   if (/^[\w-]{11}$/.test(id)) {
     return `<figure><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${title}" loading="lazy" allowfullscreen></iframe><figcaption>${title}</figcaption></figure>`;
@@ -70,6 +71,7 @@ const videos = (listing.videos || []).map(video => {
 const records = (listing.records || []).filter(record => upload(record.file)).map(record =>
   `<li><a href="${escape(record.file)}">${escape(record.title)}</a></li>`
 ).join('');
+const exhaustAudio = upload(listing.exhaustAudio) && /\.(mp3|m4a|ogg|wav)$/i.test(listing.exhaustAudio) ? escape(listing.exhaustAudio) : '';
 const windowSticker = '/uploads/rs6/window-sticker-cleaned.png';
 const hero = upload(listing.hero)
   ? `<img class="hero-photo" src="${escape(listing.hero)}" alt="${escape(listing.heroAlt || listing.headline)}" fetchpriority="high">`
@@ -88,7 +90,7 @@ ${upload(listing.hero) && /^https:\/\//.test(process.env.URL || '') ? `<meta pro
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<header class="bar"><a class="brand" href="/">RS<span>6</span> <small>PRIVATE SALE</small></a><nav aria-label="Main navigation"><a href="#details">Details</a>${records ? '<a href="#history">History</a>' : ''}<a href="#gallery">Gallery</a><a href="#questions">Q&amp;A</a>${active ? '<a class="nav-contact" href="#contact">Contact</a>' : ''}</nav></header>
+<header class="bar"><a class="brand" href="/">RS<span>6</span> <small>PRIVATE SALE</small></a><nav aria-label="Main navigation"><a href="#details">Details</a>${records ? '<a href="#history">History</a>' : ''}${exhaustAudio ? '<a href="#exhaust">Exhaust</a>' : ''}<a href="#gallery">Gallery</a><a href="#questions">Q&amp;A</a>${active ? '<a class="nav-contact" href="#contact">Contact</a>' : ''}</nav></header>
 <main id="main">
 <section class="hero">
   ${hero}
@@ -128,6 +130,11 @@ ${records ? `<section class="section" id="history">
   <p class="prose">KeySavvy lists a standard $99 buyer fee, charged at closing. We can agree on who covers it. The RS6 is sold as-is, and you’re welcome to arrange an independent pre-purchase inspection.</p>
   <p><a href="https://www.keysavvy.com/how-it-works">How KeySavvy works</a> · <a href="https://www.keysavvy.com/trust">KeySavvy’s title guarantee</a></p>
 </section>
+${exhaustAudio ? `<section class="section" id="exhaust" aria-labelledby="exhaust-title">
+  <h2 id="exhaust-title">Hear the RS6</h2>
+  <div class="exhaust-player"><div><h3>Exhaust under acceleration</h3><p class="muted">Recorded on track with a GoPro.</p></div>
+  <audio controls preload="metadata" aria-label="RS6 acceleration audio" src="${exhaustAudio}"><a href="${exhaustAudio}">Play or download the acceleration recording</a></audio></div>
+</section>` : ''}
 <section class="section" id="gallery"><h2>Photos and video</h2>
   ${photos || videos ? `<div class="media">${photos}${videos}</div>` : '<p class="muted">Photos and videos of the actual car will appear here.</p>'}
 </section>

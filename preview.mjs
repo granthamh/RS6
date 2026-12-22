@@ -9,7 +9,8 @@ const types = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.yml': 'text/yaml', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
   '.png': 'image/png', '.webp': 'image/webp', '.avif': 'image/avif',
-  '.mp4': 'video/mp4', '.webm': 'video/webm', '.pdf': 'application/pdf'
+  '.mp4': 'video/mp4', '.webm': 'video/webm', '.mp3': 'audio/mpeg',
+  '.m4a': 'audio/mp4', '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.pdf': 'application/pdf'
 };
 
 createServer(async (request, response) => {
