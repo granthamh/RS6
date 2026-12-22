@@ -132,7 +132,7 @@ ${records ? `<section class="section" id="history">
 </section>
 ${exhaustAudio ? `<section class="section" id="exhaust" aria-labelledby="exhaust-title">
   <h2 id="exhaust-title">Hear the RS6</h2>
-  <div class="exhaust-player"><div><h3>Exhaust under acceleration</h3><p class="muted">Recorded on track with a GoPro.</p></div>
+  <div class="exhaust-player"><div><h3>Exhaust under acceleration</h3></div>
   <audio controls preload="metadata" aria-label="RS6 acceleration audio" src="${exhaustAudio}"><a href="${exhaustAudio}">Play or download the acceleration recording</a></audio></div>
 </section>` : ''}
 <section class="section" id="gallery"><h2>Photos and video</h2>
