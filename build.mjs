@@ -73,7 +73,10 @@ const records = (listing.records || []).filter(record => upload(record.file)).ma
 ).join('');
 const exhaustAudio = upload(listing.exhaustAudio) && /\.(mp3|m4a|ogg|wav)$/i.test(listing.exhaustAudio) ? escape(listing.exhaustAudio) : '';
 const windowSticker = '/uploads/rs6/window-sticker-cleaned.png';
-const hero = upload(listing.hero)
+const heroImage = listing.hero === '/uploads/rs6/santa-rs6-snow-loop.png' ? '/uploads/rs6/santa-rs6-hero.jpg' : listing.hero;
+const hero = listing.hero === '/uploads/rs6/santa-rs6-snow-loop.png'
+  ? `<video class="hero-photo hero-video" src="/uploads/rs6/santa-rs6-snow-loop.mp4" poster="${escape(heroImage)}" autoplay muted loop playsinline preload="metadata" role="img" aria-label="${escape(listing.heroAlt || listing.headline)}"></video>`
+  : upload(listing.hero)
   ? `<img class="hero-photo" src="${escape(listing.hero)}" alt="${escape(listing.heroAlt || listing.headline)}" fetchpriority="high">`
   : '<div class="hero-art" aria-hidden="true">RS<span>6</span></div>';
 const active = listing.status !== 'Sold';
@@ -85,7 +88,7 @@ const template = `<!doctype html>
 <meta name="description" content="${escape(listing.intro)}">
 <meta property="og:title" content="${escape(listing.headline)}">
 <meta property="og:description" content="${escape(listing.intro)}">
-${upload(listing.hero) && /^https:\/\//.test(process.env.URL || '') ? `<meta property="og:image" content="${escape(new URL(listing.hero, process.env.URL).href)}">` : ''}
+${upload(listing.hero) && /^https:\/\//.test(process.env.URL || '') ? `<meta property="og:image" content="${escape(new URL(heroImage, process.env.URL).href)}">` : ''}
 <title>${escape(listing.headline)} | Private sale</title>
 <link rel="stylesheet" href="/style.css">
 </head>
