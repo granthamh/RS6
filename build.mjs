@@ -60,7 +60,8 @@ const videos = (listing.videos || []).map(video => {
   const title = escape(video.title);
   if (upload(video.file) && /\.(mp4|webm)$/i.test(video.file)) {
     const poster = upload(video.poster) && /\.(jpe?g|png|webp|avif)$/i.test(video.poster) ? ` poster="${escape(video.poster)}"` : '';
-    return `<figure><video src="${escape(video.file)}"${poster} controls playsinline preload="metadata" aria-label="${title}"></video><figcaption>${title}</figcaption></figure>`;
+    const youtubeLink = /^[\w-]{11}$/.test(id) ? ` · <a href="https://youtu.be/${id}">Watch in 4K on YouTube</a>` : '';
+    return `<figure><video src="${escape(video.file)}"${poster} controls playsinline preload="metadata" aria-label="${title}"></video><figcaption>${title}${youtubeLink}</figcaption></figure>`;
   }
   if (/^[\w-]{11}$/.test(id)) {
     return `<figure><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${title}" loading="lazy" allowfullscreen></iframe><figcaption>${title}</figcaption></figure>`;

@@ -39,8 +39,8 @@ collections:
             required: false
             fields:
               - {label: Title, name: title, widget: string}
-              - {label: YouTube video URL, name: url, widget: string, required: false}
-              - {label: Or upload an MP4 or WebM, name: file, widget: file, required: false}
+              - {label: YouTube video URL or companion link, name: url, widget: string, required: false}
+              - {label: Upload an MP4 or WebM, name: file, widget: file, required: false}
               - {label: Video preview image, name: poster, widget: image, required: false}
           - {label: Exhaust audio recording, name: exhaustAudio, widget: file, required: false}
           - label: Records and reports
