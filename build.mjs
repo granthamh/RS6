@@ -74,9 +74,14 @@ const records = (listing.records || []).filter(record => upload(record.file)).ma
 ).join('');
 const exhaustAudio = upload(listing.exhaustAudio) && /\.(mp3|m4a|ogg|wav)$/i.test(listing.exhaustAudio) ? escape(listing.exhaustAudio) : '';
 const windowSticker = '/uploads/rs6/window-sticker-cleaned.png';
-const heroImage = listing.hero === '/uploads/rs6/santa-rs6-snow-loop.png' ? '/uploads/rs6/santa-rs6-hero.jpg' : listing.hero;
-const hero = listing.hero === '/uploads/rs6/santa-rs6-snow-loop.png'
-  ? `<video class="hero-photo hero-video" src="/uploads/rs6/santa-rs6-snow-loop.mp4" poster="${escape(heroImage)}" autoplay muted loop playsinline preload="metadata" role="img" aria-label="${escape(listing.heroAlt || listing.headline)}"></video>`
+const animatedHeroes = new Map([
+  ['/uploads/rs6/santa-rs6-snow-loop.png', { video: '/uploads/rs6/santa-rs6-snow-loop.mp4', poster: '/uploads/rs6/santa-rs6-hero.jpg' }],
+  ['/uploads/rs6/rs6-fireworks-hero.jpg', { video: '/uploads/rs6/rs6-fireworks-loop.mp4', poster: '/uploads/rs6/rs6-fireworks-hero.jpg', fit: 'contain' }],
+]);
+const animatedHero = animatedHeroes.get(listing.hero);
+const heroImage = animatedHero?.poster ?? listing.hero;
+const hero = animatedHero
+  ? `<video class="hero-photo hero-video${animatedHero.fit === 'contain' ? ' hero-video-contain' : ''}" src="${escape(animatedHero.video)}" poster="${escape(heroImage)}" autoplay muted loop playsinline preload="metadata" role="img" aria-label="${escape(listing.heroAlt || listing.headline)}"></video>`
   : upload(listing.hero)
   ? `<img class="hero-photo" src="${escape(listing.hero)}" alt="${escape(listing.heroAlt || listing.headline)}" fetchpriority="high">`
   : '<div class="hero-art" aria-hidden="true">RS<span>6</span></div>';
